@@ -6,8 +6,9 @@
   Estilo: capa "teenage engineering" al final del <style> (paneles con borde, numeración 00–10, marcadores ((n))).
   Regla: en pantalla NO se muestran notas de fuente/procedencia; solo el timestamp de #upd.
   Lectura 03/12 22:30: Anki por AnkiConnect (sync ok), B&B y UWorld leidos con sesion vigente. Plan recalculado con pendientes reales de B&B (Cell Biology 4/14).
+  Actualización 03/12 23:32: Edu reportó ~400 Anki en el celu, sin sincronizar. H["2026-12-03"]=400 (declarado; no verificado con AnkiConnect; a las 22:30 AnkiConnect iba en 0, vencidas 909). B&B y UWorld sin cambio.
 
-  · Timestamp ....................... <span id="upd">Actualizado 03/12 22:40</span>
+  · Timestamp ....................... <span id="upd">Actualizado 03/12 23:32</span>
   · Semana (círculos lun–dom) ....... automática con la fecha del teléfono; número bajo cada día = H[fecha]
   · Anki hoy (anillo) ............... <section id="s-anki">: <div id="ring" data-done="635" data-goal="500">
                                       filas .kv: distintas / nuevas / repasos / vencidas (valor en <b>)
@@ -347,7 +348,7 @@ details summary .lbl{margin-left:auto}
 <!-- ANKI HOY: anillo (data-done / data-goal) -->
 <section class="card ringwrap" id="s-anki">
   <h2 style="align-self:stretch"><span><em class="no">00</em>Anki hoy</span> <i>●</i></h2>
-  <div id="ring" data-done="" data-goal="500"></div>
+  <div id="ring" data-done="400" data-goal="500"></div>
   <span class="badge" id="ringbadge"></span>
   <div class="kvs">
     <div class="kv"><span>Distintas</span><b>—</b></div>
@@ -471,7 +472,7 @@ details summary .lbl{margin-left:auto}
 <!-- CONEXIONES: oculto en pantalla (hidden), se mantiene para los routines -->
 <section id="s-con" hidden>
 <table><tbody>
-<tr><td><b>Anki (MacBook Air)</b><br><small>03/12 22:30: Mac conectada; sync ok; reviews hoy 0; vencidas 909.</small></td><td><span class="pill wa">AnkiWeb · Mac apagada</span></td></tr>
+<tr><td><b>Anki (MacBook Air)</b><br><small>03/12 23:32: Edu reportó ~400 en el celu, sin sync (declarado). 22:30 AnkiConnect: Mac conectada, sync ok, reviews 0, vencidas 909.</small></td><td><span class="pill wa">AnkiWeb · Mac apagada</span></td></tr>
 <tr><td><b>UWorld</b><br><small>03/12 22:30: dashboard leído, 159/3674, 17%, 2/6 tests, sin tests nuevos hoy.</small></td><td><span class="pill wa">Dashboard no releído</span></td></tr>
 <tr><td><b>Boards &amp; Beyond</b><br><small>03/12 22:30: 224/3701, 84.2%, 75 quizzes; hoy 2 quizzes Transcription 8/10; Cell Biology 4/14.</small></td><td><span class="pill wa">Sesión vencida</span></td></tr>
 <tr><td><b>Google Sheets (tracker)</b><br><small>Aún no conectado.</small></td><td><span class="pill wa">Sin conexión</span></td></tr>
@@ -590,7 +591,7 @@ function draw(){document.getElementById("seg").innerHTML=F.map(x=>`<button class
 /* fechas límite (cuenta regresiva en días, calculada) */
 const D={examen:"2027-04-30",uworld:"2027-04-29"};
 
-const H={"2026-12-01":663,"2026-10-31":44,"2026-11-02":73,"2026-11-03":87,"2026-11-04":4,"2026-11-05":229,"2026-11-07":226,"2026-11-10":205,"2026-11-11":310,"2026-11-12":346,"2026-11-13":303,"2026-11-14":552,"2026-11-15":239,"2026-11-16":430,"2026-11-17":635,"2026-11-18":624,"2026-11-19":172,"2026-11-20":0,"2026-11-21":837,"2026-11-22":274,"2026-11-23":196,"2026-11-24":758,"2026-11-25":513,"2026-11-26":605,"2026-11-27":0,"2026-11-30":420}; /* 27/11 23:39 AnkiConnect = 0; 28/11 y 29/11 omitidos (AnkiWeb, reviews no visibles); 30/11 23:13 Edu reportó 420 (declarado; Mac offline, no verificado con AnkiConnect; a las 18:01 AnkiConnect iba en 0); 01/12 = 663 (AnkiConnect, reporte nocturno); 02/12 omitido: Mac apagada a las 22:31, AnkiWeb no muestra reviews (vencidas 851; no se estima); 03/12 omitido: a las 07:01 AnkiConnect iba en 0, a las 18:05 AnkiWeb no muestra reviews (vencidas 931→908; no se estima ni se deja el 0 de la mañana) */
+const H={"2026-12-03":400,"2026-12-01":663,"2026-10-31":44,"2026-11-02":73,"2026-11-03":87,"2026-11-04":4,"2026-11-05":229,"2026-11-07":226,"2026-11-10":205,"2026-11-11":310,"2026-11-12":346,"2026-11-13":303,"2026-11-14":552,"2026-11-15":239,"2026-11-16":430,"2026-11-17":635,"2026-11-18":624,"2026-11-19":172,"2026-11-20":0,"2026-11-21":837,"2026-11-22":274,"2026-11-23":196,"2026-11-24":758,"2026-11-25":513,"2026-11-26":605,"2026-11-27":0,"2026-11-30":420}; /* 27/11 23:39 AnkiConnect = 0; 28/11 y 29/11 omitidos (AnkiWeb, reviews no visibles); 30/11 23:13 Edu reportó 420 (declarado; Mac offline, no verificado con AnkiConnect; a las 18:01 AnkiConnect iba en 0); 01/12 = 663 (AnkiConnect, reporte nocturno); 02/12 omitido: Mac apagada a las 22:31, AnkiWeb no muestra reviews (vencidas 851; no se estima); 03/12 = 400 (03/12 23:32 Edu reportó ~400, declarado, "como 400"; celu sin sync; no verificado con AnkiConnect; a las 22:30 AnkiConnect iba en 0, vencidas 909) */
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 
 /* histograma de cuadritos: 1 cuadrito = 50 respuestas; líneas META 500 y MÍNIMO 250 */
@@ -628,7 +629,7 @@ document.getElementById("cd-ex").textContent=D.examen?dd(D.examen):"—";documen
 document.getElementById("hitos").innerHTML=plan.filter(r=>r[2]!==1).slice(0,4).map(r=>`<div class="hito"><span class="f">${r[0]}</span><span>${r[1]}</span></div>`).join("")||"—";
 
 /* 00 Anki hoy · Again (solo valores ya observados; null = "—") */
-const ANKI_HOY={reviews:0, again:0, again_cards:0, again_pct:null};
+const ANKI_HOY={reviews:400, again:null, again_cards:null, again_pct:null};
 (function(){
   const el=document.getElementById("anki-again"); if(!el) return;
   const a=ANKI_HOY, V=x=>(x===null||x===undefined||x==="")?"—":x;
@@ -696,13 +697,14 @@ const REPORTS={
   "2026-12-03":{
   "fecha": "jue 03/12",
   "anki": {
-    "hechas": 0,
+    "hechas": 400,
     "meta": 500,
     "min": 250,
-    "nuevas": 0,
-    "repasos": 0,
+    "nuevas": null,
+    "repasos": null,
     "vencidas": 909,
-    "estado": "no"
+    "estado": "medio",
+    "nota": "Reportado por Edu (~400) el 03/12 23:32 CST (America/Chicago), en el celu, sin sincronizar. A las 22:30 AnkiConnect iba en 0 reviews, 909 vencidas. Nuevas y repasos sin dato."
   },
   "preg": {
     "hoy": 8,
@@ -744,7 +746,7 @@ const REPORTS={
       "estado": "no"
     }
   ],
-  "base": "Anki 0 de 500 (909 vencidas). Videos 1/6 (Transcription). B&B 8 preguntas, 80% (acumulado 224/3701, 84.2%). UWorld 0 hoy (159/3674, 17%; Test 3 sigue pendiente). El plan se recorre: pendientes reales de Cell Biology 4/14, quedan 10 videos más Signaling Pathways.",
+  "base": "Anki a medias (~400/500; mínimo 250 cumplido, reportado por Edu, celu sin sync). Videos 1/6 (Transcription). B&B 8 preguntas, 80% (acumulado 224/3701, 84.2%). UWorld 0 hoy (159/3674, 17%; Test 3 sigue pendiente). El plan se recorre: pendientes reales de Cell Biology 4/14, quedan 10 videos más Signaling Pathways.",
   "manana": "Translation, PCR, Blotting, Flow Cytometry, ELISA, Microarrays and FISH · 30 min B&B preguntas · UWorld Test 3 - 21.11.2026 (20 Tutor) · 500 Anki"
 },
   "2026-12-02":{
