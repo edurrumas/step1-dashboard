@@ -64,6 +64,7 @@
   · Conexiones ...................... <section id="s-con" hidden> (no visible; estado con .pill ok / .pill wa)
   Ids que usa el script: week, ring, hist, histx, plan, bio, bioleds, seg, mat, daybar, cd-ex, cd-uw, hitos, perf-uw, perf-bb, today-q, anki-again, rpm, rpbody.
   Reporte nocturno 11/12 22:30: Mac apagada (offline), copia a laptop pendiente. AnkiWeb: 729 vencidas (AnKing 503 + Eduche 226; High Yield 54, Incorrectas 58); conteo de hoy no visible en AnkiWeb, H["2026-12-11"] omitido. B&B: 0 quizzes el 11/12, acumulado 276/3701 (84.2%), 93 quizzes, Step 1 12%, Pathology 4/11. UWorld: 0 hoy, QBank 159/3667 (4%), 36% correcto, 4/6 tests; pendientes Test 5 y Semanal 1.
+  Sync 12/12 07:05: Mac apagada (Eduardos MacBook Air offline). AnkiWeb (sesion vigente): vencidas 872 (AnKing 503 + Eduche Step 1 Deck - BB 369: BB Biochemistry 160 (AA 32, DNA 14, Lipid 24, Lyso 27, Met1 8, Met2 32, Vit 23), BB Cellular Biology 0, BB Farmacologia 5, BB Genetica 20 (Disorders 9, General 11), Eduche NBME 0 (UWSA 1), High Yield 94, Incorrectas 90). Ayer 11/12 eran 729 (AnKing 503 + Eduche 226). Reviews/nuevas/AGAIN de hoy no visibles en AnkiWeb; anillo y ANKI_HOY en null. B&B login vencido (boardsbeyond.mheducation.com/mg/auth, 401 Session Expired). UWorld login vencido (subscriptions sin lista, APIs 401). Cifras B&B (276/3701, 84.2%, Pathology 4/11) y UWorld (159/3667, 36%, 4/6) se mantienen del reporte nocturno 11/12 22:30. TODAY_Q 12/12: B&B null, UWorld null (no se pudo leer).
 -->
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dashboard Step 1</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Step 1"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#eeeeec">
@@ -355,7 +356,7 @@ details summary .lbl{margin-left:auto}
   <div><div class="brand"><span><i>●</i> step&nbsp;1</span><span>usmle</span><span>rev. 2026</span></div><h1>Inicio</h1></div>
   <div class="top-meta">
     <button type="button" id="refresh" aria-label="Refresh">↻ REFRESH</button>
-    <span id="upd">Actualizado 11/12 22:30</span>
+    <span id="upd">Actualizado 12/12 07:05</span>
   </div>
 </header>
 
@@ -372,7 +373,7 @@ details summary .lbl{margin-left:auto}
     <div class="kv"><span>Distintas</span><b>—</b></div>
     <div class="kv"><span>Nuevas</span><b>—</b></div>
     <div class="kv"><span>Repasos</span><b>—</b></div>
-    <div class="kv"><span>Vencidas</span><b>729</b></div>
+    <div class="kv"><span>Vencidas</span><b>872</b></div>
     <div class="kv" id="anki-again"></div>
   </div>
 </section>
@@ -408,7 +409,7 @@ details summary .lbl{margin-left:auto}
     <div class="seg-part" data-blocks="7" data-c="var(--ac)"></div>
     <div class="seg-part" data-blocks="2" data-c="#8a8a87"></div>
   </div>
-  <div class="row" data-blocks="7" data-c="var(--ac)"><span class="dot"></span><div><b>Anki</b><small>Meta 500 (mín 250). Viernes 11/12: 729 vencidas en AnkiWeb (AnKing 503 + Eduche 226).</small></div><span class="t">500</span></div>
+  <div class="row" data-blocks="7" data-c="var(--ac)"><span class="dot"></span><div><b>Anki</b><small>Meta 500 (mín 250). Sábado 12/12 07:05: 872 vencidas en AnkiWeb (AnKing 503 + Eduche 369).</small></div><span class="t">500</span></div>
   <div class="row" data-blocks="2" data-c="#8a8a87"><span class="dot"></span><div><b>Test Semanal 1 + Anki</b><small>Test Semanal 1: 40 preguntas UWorld, modo tutor · Anki 500 (mín 250). Si quieres ponerte al día: Necrosis (12 min) y UWorld Test 5 (19, Tutor). Pathology pendientes (7, 4/11 vistos): Necrosis (12 min), Inflammation Principles (25 min), Acute and Chronic Inflammation (16 min), Granulomatous Inflammation (8 min), Wound Healing and Scar (23 min), Pathologic Calcification (8 min), Neoplasia (25 min).</small></div><span class="t">40</span></div>
 </section>
 
@@ -653,9 +654,9 @@ const ANKI_HOY={reviews:null, again:null, again_cards:null, again_pct:null};
 
 /* 01 Preguntas hoy · datos editables (solo valores ya observados; null = "—"; hechas 0 → 0, sin % inventado) */
 const TODAY_Q={
-  fecha:"2026-12-11",
-  bb:{hechas:0, correctas:null, incorrectas:null, pct:null, quizzes:[]},
-  uw:{hechas:0, correctas:null, incorrectas:null, pct:null}
+  fecha:"2026-12-12",
+  bb:{hechas:null, correctas:null, incorrectas:null, pct:null, quizzes:[]},
+  uw:{hechas:null, correctas:null, incorrectas:null, pct:null}
 };
 (function(){
   const el=document.getElementById("today-q"); if(!el) return;
