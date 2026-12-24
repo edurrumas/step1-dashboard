@@ -37,7 +37,8 @@
                                       líneas META 500 y MÍNIMO 250; colores: ≥500 / 250–499 / <250 / último día azul
                                       (rango de días: bucle new Date(2026,9,31) .. hoy, fin de día local)
   · Resumen (antes "00") ............ <section id="s-resumen">: tarjetas .big (.v valor, .l etiqueta, .d detalle)
-  · Biochem (tarjeta) ............... valor 10/28 y % en #s-resumen; mini barras #bioleds salen de const bio
+  · Materia actual (tarjeta 01) ... nombre, %, videos hechos/total y detalle en #s-resumen; mini barras #bioleds salen de const CUR_SUBJECT.videos
+                                      (desde 23/12; publish_step1.py: clave "current_subject"). const bio = solo el checklist historico de Biochemistry (#s-bio)
   · Preguntas hoy (módulo 01) ...... const TODAY_Q en el <script> → #today-q dentro de #s-resumen (01)
         TODAY_Q = {fecha, bb:{hechas, correctas, incorrectas, pct, quizzes:[{n, correctas, de}]},
                    uw:{hechas, correctas, incorrectas, pct}}
@@ -422,13 +423,13 @@ details summary .lbl{margin-left:auto}
   </div>
 </section>
 
-<!-- RESUMEN: Biochem + materias -->
+<!-- RESUMEN: materia B&B actual (const CUR_SUBJECT) + materias -->
 <section class="card big" id="s-resumen">
-  <h2><span><em class="no">01</em>Biochem</span> <i>100%</i></h2>
+  <h2><span><em class="no">01</em>Immunology</span> <i>43%</i></h2>
   <div class="k">((1))</div>
-  <div class="v">28<small>/28</small></div>
-  <div class="l">Temas Biochem</div>
-  <div class="d">Terminada el 29/11 · Cell Biology 14/14 · sigue Pathology (8/11)</div>
+  <div class="v">10<small>/23</small></div>
+  <div class="l">Videos Immunology</div>
+  <div class="d">Basic Immunology 10/10 completo · sigue Clinical Immunology (Hypersensitivity)</div>
   <div id="bioleds"></div>
   <div class="kv" style="margin-top:12px"><span>Materias B&amp;B</span><b>4 / 22</b></div>
   <div class="d">Genetics, Basic Pharmacology, Biochemistry, Cell Biology</div>
@@ -461,12 +462,12 @@ details summary .lbl{margin-left:auto}
 <section class="card w2" id="s-bb">
   <h2><span><em class="no">04</em>Boards &amp; Beyond</span> <i>Step 1 · 15%</i></h2>
   <div class="tb" data-v="15" data-max="100" data-u="%"><div class="t"><span>Step 1 Preclinical · 22 materias · 506 videos</span><b></b></div><div class="bar"><i></i></div></div>
-  <div class="tb" data-v="28" data-max="28"><div class="t"><span>Biochemistry · lecciones</span><b></b></div><div class="bar"><i></i></div></div>
-  <div class="tb" data-v="188" data-max="140"><div class="t"><span>Preguntas B&amp;B · Biochemistry</span><b></b></div><div class="bar dk"><i></i></div></div>
-  <div class="tb" data-v="86.7" data-max="100" data-u="%"><div class="t"><span>Quizzes B&amp;B · desempeño Biochem</span><b></b></div><div class="bar dk"><i></i></div></div>
-  <div class="tb" data-v="374" data-max="3930"><div class="t"><span>Preguntas B&amp;B · total</span><b></b></div><div class="bar dk"><i></i></div></div>
-  <div class="tb" data-v="85.0" data-max="100" data-u="%"><div class="t"><span>Quizzes B&amp;B · desempeño total</span><b></b></div><div class="bar dk"><i></i></div></div>
-  <p class="note">23/12 07:01 verificado: 15% del curso, 374/3930 (85.0%, 113 quizzes). Immunology 6/23 marcados (Antibodies visto, sin marcar); Pathology 9/11.</p>
+  <div class="tb" data-v="10" data-max="23"><div class="t"><span>Immunology · videos</span><b></b></div><div class="bar"><i></i></div></div>
+  <div class="tb" data-v="155" data-max="233"><div class="t"><span>Preguntas B&amp;B · Immunology</span><b></b></div><div class="bar dk"><i></i></div></div>
+  <div class="tb" data-v="88" data-max="100" data-u="%"><div class="t"><span>Quizzes B&amp;B · desempeño Immunology</span><b></b></div><div class="bar dk"><i></i></div></div>
+  <div class="tb" data-v="409" data-max="3930"><div class="t"><span>Preguntas B&amp;B · total</span><b></b></div><div class="bar dk"><i></i></div></div>
+  <div class="tb" data-v="85.4" data-max="100" data-u="%"><div class="t"><span>Quizzes B&amp;B · desempeño total</span><b></b></div><div class="bar dk"><i></i></div></div>
+  <p class="note">23/12 18:47 verificado: 15% del curso, 409/3930 (85.4%, 120 quizzes). Immunology 10/23 (Basic Immunology 10/10 completo); Pathology 9/11.</p>
 </section>
 
 <!-- UWORLD -->
@@ -619,14 +620,123 @@ function bioMark(s){
 }
 const pad=n=>String(n).padStart(2,"0");
 document.getElementById("bio").innerHTML=bio.map((b,i)=>`<li class="${b[1]===1?'done':'todo'}"><em class="i">${pad(i+1)}</em>${bioMark(b[1])}<b style="font-weight:${b[1]===1?500:400}">${b[0]}</b><span>${b[2]}</span></li>`).join("");
-document.getElementById("bioleds").innerHTML=bio.map(b=>`<i class="${b[1]===1?'on':b[1]==='curso'?'half':''}" title="${b[0]}"></i>`).join("");
+/* materia B&B actual destacada en 01 (#s-resumen + #bioleds) y 04 (#s-bb, barras 2-4).
+   videos: [nombre, estado] con estado 1 = completado, "curso" = en curso, 0 = pendiente.
+   publish_step1.py la actualiza con la clave "current_subject" del payload. */
+const CUR_SUBJECT=
+{
+ "name": "Immunology",
+ "videos_done": 10,
+ "videos_total": 23,
+ "pct": 43,
+ "detail": "Basic Immunology 10/10 completo · sigue Clinical Immunology (Hypersensitivity)",
+ "questions_done": 155,
+ "questions_total": 233,
+ "quiz_pct": 88,
+ "videos": [
+  [
+   "Immune System Fundamentals",
+   1
+  ],
+  [
+   "Innate Immunology I",
+   1
+  ],
+  [
+   "Innate Immunology II",
+   1
+  ],
+  [
+   "T-cell Development & Activation",
+   1
+  ],
+  [
+   "T-cell Subtypes",
+   1
+  ],
+  [
+   "B-cells",
+   1
+  ],
+  [
+   "Antibodies",
+   1
+  ],
+  [
+   "Immunization",
+   1
+  ],
+  [
+   "The Complement System",
+   1
+  ],
+  [
+   "Lymph Nodes and Spleen",
+   1
+  ],
+  [
+   "Hypersensitivity",
+   0
+  ],
+  [
+   "Transplants",
+   0
+  ],
+  [
+   "Primary Immunodeficiency I",
+   0
+  ],
+  [
+   "Primary Immunodeficiency II",
+   0
+  ],
+  [
+   "Glucocorticoids and NSAIDs",
+   0
+  ],
+  [
+   "Immunosuppressants",
+   0
+  ],
+  [
+   "Biologics",
+   0
+  ],
+  [
+   "SLE",
+   0
+  ],
+  [
+   "Rheumatoid Arthritis",
+   0
+  ],
+  [
+   "Scleroderma",
+   0
+  ],
+  [
+   "Sjogren's Syndrome",
+   0
+  ],
+  [
+   "Vasculitis",
+   0
+  ],
+  [
+   "Seronegative Spondyloarthropathies",
+   0
+  ]
+ ]
+}
+;
+document.getElementById("bioleds").innerHTML=CUR_SUBJECT.videos.map(b=>`<i class="${b[1]===1?'on':b[1]==='curso'?'half':''}" title="${b[0]}"></i>`).join("");
 const M=[
   ["Genetics", "c", "100% · 12 videos"],
   ["Basic Pharmacology", "c", "100% · 5 videos"],
   ["Biochemistry", "c", "100% · 28/28 lecciones"],
   ["Cell Biology", "c", "100% · 14/14 lecciones"],
   ["Pathology (General)", "p", "82% · 9/11 lecciones (Pathologic Calcification y Neoplasia vistos sin marcar completos)"],
-  ["Immunology", "p", "26% · 6/23 lecciones"],
+  ["Immunology", "p", "43% · 10/23 lecciones"],
   ["Infectious Disease", "n", "0%"],
   ["Cardiology", "n", "0%"],
   ["Pulmonary", "n", "0%"],
@@ -802,11 +912,11 @@ const PERF={
   ]
  },
  "bb": {
-  "hechas": 374,
+  "hechas": 409,
   "total": 3930,
   "alcance": "Total B&B",
-  "pct_quiz": 85.0,
-  "nota": "23/12 07:01 verificado: 15% del curso, 374/3930 (85.0%, 113 quizzes). Immunology 6/23 marcados + Antibodies visto; Pathology 9/11.",
+  "pct_quiz": 85.4,
+  "nota": "23/12 18:47 verificado: 15% del curso, 409/3930 (85.4%, 120 quizzes). Immunology 10/23 (Basic Immunology 10/10 completo); Pathology 9/11.",
   "materias": [
    {
     "n": "Biochemistry",
@@ -840,7 +950,7 @@ const PERF={
    },
    {
     "n": "Immunology",
-    "hechas": 78,
+    "hechas": 155,
     "de": 233,
     "pct": 88
    }
